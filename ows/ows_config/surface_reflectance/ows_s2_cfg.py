@@ -39,8 +39,8 @@ TODO
     "resource_limits": reslim_continental,
     "time_resolution": "summary",
     "image_processing": {
-        "extent_mask_func": "ows_config.common.ows_util_tools.mask_by_emad_nan",
-        "always_fetch_bands": ["emad"],
+        "extent_mask_func": "datacube_ows.ogc_utils.mask_by_val",
+        "always_fetch_bands": [],
         "manual_merge": True,
         "apply_solar_corrections": False,
     },

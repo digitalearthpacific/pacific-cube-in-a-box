@@ -51,7 +51,7 @@ bands_ls_geomad = {
 }
 
 bands_s2_geomad = {
-    # "B01": ["coastal_aerosol"],
+    "B01": ["coastal", "coastal_aerosol"],
     "B02": ["blue"],
     "B03": ["green"],
     "B04": ["red"],
@@ -67,4 +67,5 @@ bands_s2_geomad = {
     "emad": ["edev"],
     "bcmad": ["bcdev"],
     "count": [],
+    "clear_fraction": [],
 }
