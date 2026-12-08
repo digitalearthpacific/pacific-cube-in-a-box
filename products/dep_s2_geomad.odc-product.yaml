@@ -17,6 +17,12 @@ storage:
     y: -10
 
 measurements:
+  - name: "coastal"
+    aliases: [band_01, B01, coastal_aerosol]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
   - name: "blue"
     aliases: [band_02, B02]
     units: "1"
@@ -86,23 +92,28 @@ measurements:
   - name: "smad"
     aliases: [SMAD, sdev, SDEV]
     units: "1"
-    dtype: float32
-    nodata: .nan
+    dtype: uint16
+    nodata: 65535
 
   - name: "emad"
     aliases: [EMAD, edev, EDEV]
     units: "1"
-    dtype: float32
-    nodata: .nan
+    dtype: uint16
+    nodata: 65535
 
   - name: "bcmad"
     aliases: [BCMAD, bcdev, BCDEV]
     units: "1"
-    dtype: float32
-    nodata: .nan
+    dtype: uint16
+    nodata: 65535
 
   - name: "count"
     aliases: [count]
     units: "1"
     dtype: uint16
-    nodata: 0
+    nodata: 65535
+
+  - name: "clear_fraction"
+    units: "1"
+    dtype: uint16
+    nodata: 65535

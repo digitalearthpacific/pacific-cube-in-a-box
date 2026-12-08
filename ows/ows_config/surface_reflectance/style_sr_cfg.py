@@ -1106,6 +1106,133 @@ style_tmad_rgb_sens = {
     },
 }
 
+# Sentinel-2 GeoMAD 1.0.0 stores smad and bcmad as uint16 scaled by 0.0001
+# (emad is already in DN units matching reflectance).
+style_s2_tmad_sdev_std = {
+    **style_tmad_sdev_std,
+    "index_function": {
+        "function": "ows_config.common.ows_util_tools.single_band_arcsec_scaled",
+        "mapped_bands": True,
+        "kwargs": {
+            "band": "sdev",
+            "scale": 0.0001,
+            "scale_from": sdev_scaling,
+            "scale_to": [0.0, 4.0],
+        },
+    },
+}
+
+style_s2_tmad_bcdev_std = {
+    **style_tmad_bcdev_std,
+    "index_function": {
+        "function": "datacube_ows.band_utils.single_band_offset_log",
+        "mapped_bands": True,
+        "kwargs": {
+            "band": "bcdev",
+            "scale": 0.0001,
+            "scale_from": bdev_scaling,
+            "scale_to": [0.0, 4.0],
+        },
+    },
+}
+
+style_s2_tmad_rgb_std = {
+    "name": "tmad_rgb_std",
+    "title": "MADs - SMAD, EMAD, BCMAD",
+    "abstract": "Good for cropland and forest",
+    "components": {
+        "red": {
+            "function": "ows_config.common.ows_util_tools.single_band_arcsec_scaled",
+            "mapped_bands": True,
+            "kwargs": {
+                "band": "sdev",
+                "scale": 0.0001,
+                "scale_from": sdev_scaling,
+            },
+        },
+        "green": {
+            "function": "datacube_ows.band_utils.single_band",
+            "mapped_bands": True,
+            "kwargs": {
+                "band": "edev",
+                "scale_from": edev_scaling,
+            },
+        },
+        "blue": {
+            "function": "datacube_ows.band_utils.single_band_offset_log",
+            "mapped_bands": True,
+            "kwargs": {
+                "band": "bcdev",
+                "scale": 0.0001,
+                "scale_from": bdev_scaling,
+            },
+        },
+    },
+    "additional_bands": ["sdev", "bcdev", "edev"],
+}
+
+style_s2_tmad_rgb_sens = {
+    "inherits": style_s2_tmad_rgb_std,
+    "name": "tmad_rgb_sens",
+    "title": "MADs (alt.) - SMAD, EMAD, BCMAD",
+    "abstract": "Good for arid land and desert",
+    "components": {
+        "red": {
+            "kwargs": {
+                "scale_from": sdev_scaling_2,
+            }
+        },
+        "green": {
+            "kwargs": {
+                "scale_from": edev_scaling_2,
+            }
+        },
+        "blue": {
+            "kwargs": {
+                "scale_from": bdev_scaling_2,
+            }
+        },
+    },
+}
+
+style_gm_s2_clear_fraction = {
+    "name": "clear_fraction",
+    "title": "Clear observation fraction",
+    "abstract": "Fraction of clear observations included in geomedian/MAD calculations (0–100%)",
+    "index_function": {
+        "function": "datacube_ows.band_utils.single_band",
+        "mapped_bands": True,
+        "kwargs": {
+            "band": "clear_fraction",
+        },
+    },
+    "needed_bands": ["clear_fraction"],
+    "include_in_feature_info": False,
+    "color_ramp": [
+        {"value": 0, "color": "#666666", "alpha": 0},
+        {"value": 1, "color": "#FFFFFF", "alpha": 1},
+        {"value": 2000, "color": "#edf8b1"},
+        {"value": 4000, "color": "#7fcdbb"},
+        {"value": 6000, "color": "#41b6c4"},
+        {"value": 8000, "color": "#225ea8"},
+        {"value": 10000, "color": "#081d58"},
+    ],
+    "legend": {
+        "begin": "0",
+        "end": "10000",
+        "decimal_places": 0,
+        "ticks": ["0", "2000", "4000", "6000", "8000", "10000"],
+        "tick_labels": {
+            "0": {"label": "0%"},
+            "2000": {"label": "20%"},
+            "4000": {"label": "40%"},
+            "6000": {"label": "60%"},
+            "8000": {"label": "80%"},
+            "10000": {"label": "100%"},
+        },
+    },
+}
+
 
 style_gm_s2_count = {
     "name": "count",
@@ -1283,14 +1410,15 @@ styles_ls_geomad = [
 styles_s2_geomad = [
     style_gm_simple_s2_rgb,
     style_gm_s2_irg,
-    style_tmad_rgb_std,
-    style_tmad_rgb_sens,
+    style_s2_tmad_rgb_std,
+    style_s2_tmad_rgb_sens,
     style_ndvi,
     style_ndwi,
     style_s2_ndbi,
     style_s2_ndmi,
     style_s2_mndwi,
     style_s2_ndci,
+    style_s2_pure_aerosol,
     style_s2_pure_blue,
     style_s2_pure_green,
     style_s2_pure_red,
@@ -1301,8 +1429,9 @@ styles_s2_geomad = [
     style_s2_pure_narrow_nir,
     style_s2_pure_swir1,
     style_s2_pure_swir2,
-    style_tmad_sdev_std,
+    style_s2_tmad_sdev_std,
     style_tmad_edev_std,
-    style_tmad_bcdev_std,
+    style_s2_tmad_bcdev_std,
     style_gm_s2_count,
+    style_gm_s2_clear_fraction,
 ]
