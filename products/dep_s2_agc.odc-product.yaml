@@ -1,0 +1,40 @@
+---
+name: dep_s2_agc
+description: Aboveground Carbon (Sentinel-2, 10 m)
+metadata_type: eo3
+
+license: CC-BY-4.0
+
+metadata:
+  product:
+    name: dep_s2_agc
+
+storage:
+  crs: EPSG:3832
+  resolution:
+    x: 10
+    y: -10
+
+measurements:
+  - name: carbon
+    aliases: ["CARBON", "agc"]
+    units: "t C/ha"
+    dtype: float32
+    nodata: .nan
+
+  - name: status
+    aliases: ["STATUS"]
+    units: "1"
+    dtype: uint8
+    nodata: 255
+    flags_definition:
+      status:
+        bits: [0, 1, 2, 3, 4, 5, 6, 7]
+        description: Carbon estimate status
+        values:
+          0: excluded water
+          1: unavailable inputs
+          4: modelled (including genuine zero)
+          5: unknown classification
+          7: NDVI-assumed zero
+          255: nodata
