@@ -17,7 +17,7 @@ RUN python3 -m venv /opt/venv && \
     /opt/venv/bin/pip install --no-cache-dir \
         "datacube[postgres]==1.9.23" \
         "odc-stac==0.5.3" \
-        "odc-geo==0.5.4" \
+        "odc-geo==0.5.3" \
         "odc-apps-dc-tools==1.9.9" \
         "eodatasets3==1.9.9"
 
