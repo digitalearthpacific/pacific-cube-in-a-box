@@ -2,10 +2,6 @@ import numpy  # pylint: disable=import-error
 from datacube_ows.band_utils import band_modulator, scalable
 
 
-def mask_by_nan(data, band):
-    return ~numpy.isnan(data[band])
-
-
 def mask_by_emad_nan(data, band):
     return ~numpy.isnan(data["emad"])
 
