@@ -1,29 +1,44 @@
-FROM ghcr.io/osgeo/gdal:ubuntu-small-3.9.2
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3 AS builder
 
-# Set non-interactive mode
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Install packages
-RUN apt-get update && apt-get install -y \
-    python3-full \
-    python3-dev \
-    python3-pip \
-    git \
-    curl \
-    ca-certificates \
-    build-essential \
-    # Postgres binaries and client
-    postgresql-client \
-    libpq-dev \
-    && apt-get autoclean \
-    && apt-get autoremove \
-    && rm -rf /var/lib/{apt,dpkg,cache,log}
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends \
+        build-essential \
+        libpq-dev \
+        python3-dev \
+        python3-pip \
+        python3-venv && \
+    rm -rf /var/lib/apt/lists/*
 
-RUN pip3 install --break-system-packages \
-    odc-stac \
-    odc-geo \
-    datacube[postgres] \
-    "git+https://github.com/opendatacube/odc-tools.git#subdirectory=apps/dc_tools" \
-    "git+https://github.com/opendatacube/eo-datasets.git@integrate-1.9"
+RUN python3 -m venv /opt/venv && \
+    /opt/venv/bin/pip install --no-cache-dir --upgrade pip && \
+    /opt/venv/bin/pip install --no-cache-dir \
+        "datacube[postgres]==1.9.23" \
+        "odc-stac==0.5.3" \
+        "odc-geo==0.5.4" \
+        "odc-apps-dc-tools==1.9.9" \
+        "eodatasets3==1.9.9"
 
-RUN datacube --version
+FROM ghcr.io/osgeo/gdal:ubuntu-small-3.13.3
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+RUN apt-get update && \
+    apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates \
+        curl \
+        libpq5 \
+        postgresql-client && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder --chown=ubuntu:ubuntu /opt/venv /opt/venv
+
+USER ubuntu
+
+RUN datacube --version && stac-to-dc --help > /dev/null && dc-sync-products --help > /dev/null
