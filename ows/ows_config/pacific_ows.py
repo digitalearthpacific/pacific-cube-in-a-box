@@ -269,6 +269,16 @@ ows_cfg = {
                             ],
                         },
                         {
+                            "title": "Aboveground Carbon",
+                            "abstract": """Aboveground carbon density""",
+                            "layers": [
+                                {
+                                    "include": "ows_config.vegetation.agc.layer",
+                                    "type": "python",
+                                },
+                            ],
+                        },
+                        {
                             "title": "Daily Fractional Cover",
                             "abstract": """Daily Fractional Cover""",
                             "layers": [
