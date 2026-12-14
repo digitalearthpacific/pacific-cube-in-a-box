@@ -1,6 +1,6 @@
 services:
   postgis:
-    image: postgis/postgis:16-3.4
+    image: postgis/postgis:16-3.5
     restart: always
     environment:
       POSTGRES_DB: dearth
@@ -10,7 +10,6 @@ services:
       - "5432:5432"
 
   ows:
-    # image: local:ows
     build:
       context: ows
       dockerfile: Dockerfile
