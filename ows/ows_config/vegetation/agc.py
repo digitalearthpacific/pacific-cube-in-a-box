@@ -1,59 +1,37 @@
 from ows_config.common.ows_reslim_cfg import reslim_continental
 
+
+def carbon_density(data):
+    # Negative values are display-only stops for transparency and unavailable inputs.
+    status = data["status"]
+    density = data["carbon"].where(status == 4, -2)
+    return density.where(status != 1, -1).where(status != 7, 0)
+
+
 carbon = {
     "name": "carbon",
     "title": "Aboveground Carbon Density",
     "abstract": "Living aboveground vegetation carbon density (t C/ha)",
-    "needed_bands": ["carbon"],
-    "index_function": {
-        "function": "datacube_ows.band_utils.single_band",
-        "mapped_bands": True,
-        "kwargs": {
-            "band": "carbon",
-        },
-    },
+    "needed_bands": ["carbon", "status"],
+    "index_function": "ows_config.vegetation.agc.carbon_density",
+    "include_in_feature_info": False,
     "color_ramp": [
-        {
-            "value": 0.0,
-            "color": "black",
-        },
-        {
-            "value": 0.1,
-            "color": "#440154",
-        },
-        {
-            "value": 15.0,
-            "color": "#443983",
-        },
-        {
-            "value": 40.0,
-            "color": "#31688e",
-        },
-        {
-            "value": 75.0,
-            "color": "#21918c",
-        },
-        {
-            "value": 125.0,
-            "color": "#35b779",
-        },
-        {
-            "value": 185.0,
-            "color": "#90d743",
-        },
-        {
-            "value": 250.0,
-            "color": "#fde725",
-        },
+        {"value": -2, "color": "#000000", "alpha": 0.0},
+        {"value": -1, "color": "#919191"},
+        {"value": 0, "color": "#ffffff"},
+        {"value": 30, "color": "#ffffcc"},
+        {"value": 100, "color": "#c2e699"},
+        {"value": 200, "color": "#78c679"},
+        {"value": 300, "color": "#004529"},
     ],
-    "range": [0, 250],
+    "range": [0, 300],
     "legend": {
         "title": "Aboveground Carbon Density",
         "begin": "0",
-        "end": "250",
+        "end": "300",
         "ticks_every": "50",
         "units": "t C/ha",
-        "tick_labels": {"250.0": {"label": "250+"}},
+        "tick_labels": {"300": {"label": "300+"}},
     },
 }
 
@@ -124,7 +102,10 @@ layer = {
     "time_resolution": "summary",
     "resource_limits": reslim_continental,
     "image_processing": {
-        "extent_mask_func": "datacube_ows.ogc_utils.mask_by_val",
+        "extent_mask_func": {
+            "function": "datacube_ows.ogc_utils.mask_by_val_in_band",
+            "kwargs": {"mask_band": "status"},
+        },
         "always_fetch_bands": [],
         "manual_merge": False,
     },
