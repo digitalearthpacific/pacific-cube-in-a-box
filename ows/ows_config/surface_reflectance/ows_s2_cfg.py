@@ -1,4 +1,4 @@
-from ows_config.common.ows_reslim_cfg import reslim_continental, reslim_sentinel2
+from ows_config.common.ows_reslim_cfg import reslim_geomad, reslim_sentinel2
 from ows_config.surface_reflectance.band_sr_cfg import (
     bands_s2_geomad,
     bands_s2_geomad_v0,
@@ -44,7 +44,7 @@ TODO
     "product_name": "dep_s2_geomad",
     "bands": bands_s2_geomad,
     "dynamic": False,
-    "resource_limits": reslim_continental,
+    "resource_limits": reslim_geomad,
     "time_resolution": "summary",
     "image_processing": {
         "extent_mask_func": "datacube_ows.ogc_utils.mask_by_val",

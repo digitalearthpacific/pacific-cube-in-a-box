@@ -22,8 +22,10 @@ def _reslim(min_zoom_factor, *, fill_colour=None, max_datasets_wcs=None, max_dat
     return {"wms": wms, "wcs": wcs}
 
 
-reslim_landsat = _reslim(35.0)
-reslim_sentinel2 = _reslim(20.0, max_datasets_wcs=64)
+reslim_landsat = _reslim(80.0)
+reslim_sentinel2 = _reslim(80.0, max_datasets_wcs=64)
+# min_zoom_factor=80.0 shows blue extent polygons at Web Mercator z <= 6 and renders imagery from z >= 7 across the Pacific (zoom_factor ~ 45-49 at z=6, 91-98 at z=7).
+reslim_geomad = _reslim(80.0, max_datasets_wcs=32)
 reslim_wms_min_zoom_15 = _reslim(15.0, max_datasets_wcs=32)
 reslim_nasadem = _reslim(10.0)
 reslim_continental = _reslim(10.0, max_datasets_wcs=32)
