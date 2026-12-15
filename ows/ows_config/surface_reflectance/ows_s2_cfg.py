@@ -1,6 +1,14 @@
 from ows_config.common.ows_reslim_cfg import reslim_continental, reslim_sentinel2
-from ows_config.surface_reflectance.band_sr_cfg import bands_s2_geomad, bands_sentinel2
-from ows_config.surface_reflectance.style_sr_cfg import styles_s2_geomad, styles_s2_list
+from ows_config.surface_reflectance.band_sr_cfg import (
+    bands_s2_geomad,
+    bands_s2_geomad_v0,
+    bands_sentinel2,
+)
+from ows_config.surface_reflectance.style_sr_cfg import (
+    styles_s2_geomad,
+    styles_s2_geomad_v0,
+    styles_s2_list,
+)
 
 layer = {
     "title": "Sentinel-2 L2A",
@@ -49,5 +57,21 @@ TODO
     "styling": {
         "default_style": "simple_rgb",
         "styles": styles_s2_geomad,
+    },
+}
+
+
+dep_s2_geomad_v0 = {
+    **dep_s2_geomad,
+    "bands": bands_s2_geomad_v0,
+    "image_processing": {
+        "extent_mask_func": "ows_config.common.ows_util_tools.mask_by_emad_nan",
+        "always_fetch_bands": ["emad"],
+        "manual_merge": True,
+        "apply_solar_corrections": False,
+    },
+    "styling": {
+        "default_style": "simple_rgb",
+        "styles": styles_s2_geomad_v0,
     },
 }

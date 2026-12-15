@@ -44,7 +44,7 @@ jobs:
       - name: Validate OWS image, config, and product definitions
         run: |
           docker run --rm -i \
-            -v "${{ github.workspace }}/products:/products:ro" \
+            -v "${{ github.workspace }}:/repo:ro" \
             -e PYTHONPATH=/env/config \
             -e DATACUBE_OWS_CFG=ows_config.pacific_ows.ows_cfg \
             ${{ env.REGISTRY }}/${{ env.IMAGE_OWS }}:test \
@@ -53,17 +53,65 @@ jobs:
           test -r /tmp/datacube.conf
           gunicorn --version
           python3 - <<'PY'
-          import glob, yaml
+          import csv, glob, os, yaml
           from datacube_ows.config_utils import cfg_expand
-          from ows_config.pacific_ows import ows_cfg
-          paths = sorted(glob.glob("/products/*.odc-product.yaml"))
+          from ows_config.pacific_ows import ows_cfg, ows_cfg_prod
+
+          paths = sorted(glob.glob("/repo/products/*.odc-product.yaml"))
           for path in paths:
               with open(path) as f:
                   doc = yaml.safe_load(f)
               assert doc.get("name"), f"Missing name in {path}"
-          expanded = cfg_expand(ows_cfg)
-          assert expanded.get("layers"), "No layers in expanded OWS config"
-          print("Validated", len(paths), "products and expanded OWS config")
+
+          def load_csv_products(csv_path):
+              products = {}
+              with open(csv_path, newline="") as f:
+                  for row in csv.DictReader(f):
+                      names = [n.strip() for n in row["product"].split(";") if n.strip()]
+                      defn = row["definition"].strip()
+                      bands = None
+                      if "digitalearthpacific/pacific-cube-in-a-box/" in defn and "/products/" in defn:
+                          yaml_path = os.path.join("/repo/products", defn.rsplit("/", 1)[-1])
+                          with open(yaml_path) as yf:
+                              doc = yaml.safe_load(yf)
+                          bands = set()
+                          for m in doc.get("measurements", []):
+                              bands.add(m["name"])
+                              bands.update(m.get("aliases", []))
+                      for n in names:
+                          products[n] = bands
+              return products
+
+          def iter_leaf_layers(layers):
+              for layer in layers:
+                  if "layers" in layer:
+                      yield from iter_leaf_layers(layer["layers"])
+                  else:
+                      yield layer
+
+          for env_name, cfg, csv_path in [
+              ("staging", ows_cfg, "/repo/products-staging.csv"),
+              ("production", ows_cfg_prod, "/repo/products-production.csv"),
+          ]:
+              expanded = cfg_expand(cfg)
+              assert expanded.get("layers"), f"No layers in expanded {env_name} OWS config"
+              csv_products = load_csv_products(csv_path)
+              leaves = list(iter_leaf_layers(expanded["layers"]))
+              assert leaves, f"No leaf layers in {env_name} OWS config"
+              for leaf in leaves:
+                  prod_names = leaf.get("product_names") or [leaf["product_name"]]
+                  for prod in prod_names:
+                      assert prod in csv_products, f"{env_name}: layer {leaf['name']} references {prod} missing from {csv_path}"
+                      allowed_bands = csv_products[prod]
+                      if allowed_bands is None:
+                          continue
+                      for band_key, aliases in leaf.get("bands", {}).items():
+                          candidates = {band_key, *aliases}
+                          assert candidates & allowed_bands, (
+                              f"{env_name}: layer {leaf['name']} band {band_key} ({aliases}) not in {prod} measurements"
+                          )
+              print(f"Validated {env_name}: {len(leaves)} layers against {len(csv_products)} CSV products")
+          print("Validated", len(paths), "product YAML files")
           PY
           EOF
 
