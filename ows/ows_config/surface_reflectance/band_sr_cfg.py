@@ -69,3 +69,9 @@ bands_s2_geomad = {
     "count": [],
     "clear_fraction": [],
 }
+
+bands_s2_geomad_v0 = {
+    k: v
+    for k, v in bands_s2_geomad.items()
+    if k not in ("B01", "clear_fraction")
+}

@@ -1,5 +1,87 @@
-ows_cfg = {
-    "global": {
+def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
+    """Build an OWS config dict parameterized by GeoMAD version and AGC visibility."""
+    vegetation_layers = [
+        {
+            "title": "Mangroves",
+            "abstract": """Mangrove cover""",
+            "layers": [
+                {
+                    "include": "ows_config.vegetation.mangroves.layer",
+                    "type": "python",
+                },
+            ],
+        },
+        {
+            "title": "Mangroves (AMMI)",
+            "abstract": """Mangrove cover (AMMI)""",
+            "layers": [
+                {
+                    "include": "ows_config.vegetation.mangroves.layer_ammi",
+                    "type": "python",
+                },
+            ],
+        },
+        {
+            "title": "Seagrass",
+            "abstract": """Seagrass extent""",
+            "layers": [
+                {
+                    "include": "ows_config.land_cover.seagrass.layer",
+                    "type": "python",
+                },
+            ],
+        },
+        {
+            "title": "Vegetation Height",
+            "abstract": """Vegetation height""",
+            "layers": [
+                {
+                    "include": "ows_config.vegetation.vegheight.layer",
+                    "type": "python",
+                },
+            ],
+        },
+    ]
+    if include_agc:
+        vegetation_layers.append(
+            {
+                "title": "Aboveground Carbon",
+                "abstract": """Aboveground carbon density""",
+                "layers": [
+                    {
+                        "include": "ows_config.vegetation.agc.layer",
+                        "type": "python",
+                    },
+                ],
+            }
+        )
+    vegetation_layers.extend(
+        [
+            {
+                "title": "Daily Fractional Cover",
+                "abstract": """Daily Fractional Cover""",
+                "layers": [
+                    {
+                        "include": "ows_config.fractional_cover.ows_fc_ls_cfg.layer",
+                        "type": "python",
+                    }
+                ],
+            },
+            {
+                "title": "Annual Fractional Cover",
+                "abstract": """Annual Fractional Cover""",
+                "layers": [
+                    {
+                        "include": "ows_config.fractional_cover.ows_fc_ls_summary_annual_cfg.layer",
+                        "type": "python",
+                    }
+                ],
+            },
+        ]
+    )
+
+    return {
+        "global": {
         # Master config for all services and products.
         "response_headers": {
             "Access-Control-Allow-Origin": "*",  # CORS header
@@ -143,7 +225,7 @@ ows_cfg = {
                                     "type": "python",
                                 },
                                 {
-                                    "include": "ows_config.surface_reflectance.ows_s2_cfg.dep_s2_geomad",
+                                    "include": s2_geomad_include,
                                     "type": "python",
                                 },
                                 {
@@ -217,80 +299,20 @@ ows_cfg = {
                 {
                     "title": "Vegetation",
                     "abstract": """Vegetation""",
-                    "layers": [
-                        {
-                            "title": "Mangroves",
-                            "abstract": """Mangrove cover""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.vegetation.mangroves.layer",
-                                    "type": "python",
-                                },
-                            ],
-                        },
-                        {
-                            "title": "Mangroves (AMMI)",
-                            "abstract": """Mangrove cover (AMMI)""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.vegetation.mangroves.layer_ammi",
-                                    "type": "python",
-                                },
-                            ],
-                        },
-                        {
-                            "title": "Seagrass",
-                            "abstract": """Seagrass extent""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.land_cover.seagrass.layer",
-                                    "type": "python",
-                                },
-                            ],
-                        },
-                        {
-                            "title": "Vegetation Height",
-                            "abstract": """Vegetation height""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.vegetation.vegheight.layer",
-                                    "type": "python",
-                                },
-                            ],
-                        },
-                        {
-                            "title": "Aboveground Carbon",
-                            "abstract": """Aboveground carbon density""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.vegetation.agc.layer",
-                                    "type": "python",
-                                },
-                            ],
-                        },
-                        {
-                            "title": "Daily Fractional Cover",
-                            "abstract": """Daily Fractional Cover""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.fractional_cover.ows_fc_ls_cfg.layer",
-                                    "type": "python",
-                                }
-                            ],
-                        },
-                        {
-                            "title": "Annual Fractional Cover",
-                            "abstract": """Annual Fractional Cover""",
-                            "layers": [
-                                {
-                                    "include": "ows_config.fractional_cover.ows_fc_ls_summary_annual_cfg.layer",
-                                    "type": "python",
-                                }
-                            ],
-                        },
-                    ],
+                    "layers": vegetation_layers,
                 },
             ],
         },
     ],
 }
+
+
+ows_cfg = _build_ows_cfg(
+    s2_geomad_include="ows_config.surface_reflectance.ows_s2_cfg.dep_s2_geomad",
+    include_agc=True,
+)
+
+ows_cfg_prod = _build_ows_cfg(
+    s2_geomad_include="ows_config.surface_reflectance.ows_s2_cfg.dep_s2_geomad_v0",
+    include_agc=False,
+)
