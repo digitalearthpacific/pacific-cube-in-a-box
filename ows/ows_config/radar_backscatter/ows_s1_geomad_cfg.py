@@ -162,8 +162,14 @@ style_bcmad_std = {
 layer = {
     "title": "Annual GeoMAD (Sentinel-1)",
     "name": "dep_s1_geomad",
-    "abstract": """
-todo...""",
+    "abstract": (
+        "Annual Sentinel-1 C-band synthetic aperture radar (SAR) backscatter "
+        "composites for the Pacific at 10 m resolution, produced by Digital Earth "
+        "Pacific. Includes VV and VH polarisation geometric medians, annual means, "
+        "standard deviations, and Median Absolute Deviations (MADs). Because radar "
+        "sees straight through cloud cover, this layer provides reliable year-round "
+        "structural observations of terrain, forests, coastlines, and surface water."
+    ),
     "product_name": "dep_s1_geomad",
     "bands": {
         "vv": [],

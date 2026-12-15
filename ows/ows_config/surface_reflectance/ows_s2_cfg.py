@@ -13,9 +13,12 @@ from ows_config.surface_reflectance.style_sr_cfg import (
 layer = {
     "title": "Sentinel-2 L2A",
     "name": "sentinel_2_c1_l2a",
-    "abstract": """
-TODO
-""",
+    "abstract": (
+        "Copernicus Sentinel-2 Collection 1 Level-2A surface reflectance imagery at "
+        "10 m resolution across the Pacific. These atmospherically corrected scenes "
+        "provide frequent, detailed multispectral views of islands, coastlines, "
+        "forests, and reefs, ready for visual inspection or environmental analysis."
+    ),
     "product_name": "sentinel_2_c1_l2a",
     "bands": bands_sentinel2,
     "dynamic": True,
@@ -38,9 +41,15 @@ TODO
 dep_s2_geomad = {
     "title": "Annual GeoMAD (Sentinel-2)",
     "name": "dep_s2_geomad",
-    "abstract": """
-TODO
-""",
+    "abstract": (
+        "Annual cloud-free Sentinel-2 surface reflectance composites for the Pacific "
+        "at 10 m resolution, produced by Digital Earth Pacific. Each yearly mosaic "
+        "combines the multi-spectral geometric median (GeoMedian) with three Median "
+        "Absolute Deviation (MAD) measures of spectral, Euclidean, and Bray-Curtis "
+        "variability—giving you a clean, consistent view of the landscape even over "
+        "persistently cloudy islands, ideal for mapping vegetation, agriculture, "
+        "coasts, and post-disaster change."
+    ),
     "product_name": "dep_s2_geomad",
     "bands": bands_s2_geomad,
     "dynamic": False,

@@ -119,27 +119,49 @@ def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
         ],
         # Metadata to go straight into GetCapabilities documents
         "title": "Digital Earth Pacific Web Services",
-        "abstract": """TODO...""",
-        "info_url": "",
-        "keywords": ["Digital Earth Pacific"],
+        "abstract": (
+            "Digital Earth Pacific (DE Pacific) is a free and open Earth observation "
+            "platform hosted by the Pacific Community (SPC) for Pacific Island Countries "
+            "and Territories. Using decades of satellite data, these web services provide "
+            "decision-ready maps and environmental monitoring products—from cloud-free "
+            "imagery and surface water to mangroves, seagrass, coastal elevation, and "
+            "vegetation—to support climate resilience, food security, disaster response, "
+            "and a safe, prosperous Blue Pacific Continent."
+        ),
+        "info_url": "https://digitalearthpacific.org",
+        "keywords": [
+            "Digital Earth Pacific",
+            "Pacific Community",
+            "SPC",
+            "Earth Observation",
+            "Open Data",
+            "Pacific Islands",
+        ],
         "contact_info": {
-            "person": "TODO",
-            "organisation": "Digital Earth Pacific",
+            "person": "Digital Earth Pacific Team",
+            "organisation": "Digital Earth Pacific, Pacific Community (SPC)",
             "position": "",
             "address": {
                 "type": "postal",
-                "address": "TODO",
-                "city": "TODO",
-                "state": "TODO",
-                "postcode": "TODO",
+                "address": "BP D5",
+                "city": "Nouméa Cedex",
+                "state": "South Province",
+                "postcode": "98848",
                 "country": "New Caledonia",
             },
-            "telephone": "TODO",
+            "telephone": "+687 26 20 00",
             "fax": "",
-            "email": "TODO",
+            "email": "dep@spc.int",
         },
-        "fees": "",
-        "access_constraints": "TODO",
+        "fees": "None",
+        "access_constraints": (
+            "Digital Earth Pacific products are freely available as open data under a "
+            "Creative Commons Attribution 4.0 International (CC BY 4.0) licence, with "
+            "attribution to Digital Earth Pacific / Pacific Community (SPC). Upstream "
+            "Copernicus Sentinel and USGS Landsat imagery remains subject to its "
+            "original open data terms. Note that alpha and beta products are still "
+            "undergoing validation with member countries."
+        ),
     },  # END OF global SECTION
     "wms": {
         # Config for WMS service, for all products/layers
@@ -179,7 +201,11 @@ def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
     "layers": [
         {
             "title": "Digital Earth Pacific OWS",
-            "abstract": "TODO",
+            "abstract": (
+                "Satellite imagery and environmental monitoring layers produced by "
+                "Digital Earth Pacific to help Pacific Island communities, researchers, "
+                "and decision-makers track land, coastal, and marine change over time."
+            ),
             "layers": [
                 # Hierarchical list of layers
                 {
