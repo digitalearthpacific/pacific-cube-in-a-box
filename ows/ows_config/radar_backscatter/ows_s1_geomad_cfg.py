@@ -1,5 +1,5 @@
 # From https://raw.githubusercontent.com/digitalearthafrica/config/master/services/ows_refactored/radar_backscatter/ows_sentinel1_cfg.py
-from ows_config.common.ows_reslim_cfg import reslim_continental
+from ows_config.common.ows_reslim_cfg import reslim_geomad
 
 style_vh_over_vv = {
     "name": "vv_vh_vh_over_vv",
@@ -178,7 +178,7 @@ todo...""",
         "count": [],
     },
     "dynamic": False,
-    "resource_limits": reslim_continental,
+    "resource_limits": reslim_geomad,
     "time_resolution": "summary",
     "image_processing": {
         "extent_mask_func": [

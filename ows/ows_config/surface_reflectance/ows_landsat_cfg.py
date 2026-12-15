@@ -1,4 +1,4 @@
-from ows_config.common.ows_reslim_cfg import reslim_continental, reslim_landsat
+from ows_config.common.ows_reslim_cfg import reslim_geomad, reslim_landsat
 from ows_config.surface_reflectance.band_sr_cfg import (
     bands_ls5_7_sr,
     bands_ls8_9_sr,
@@ -43,7 +43,7 @@ dep_ls_geomad = {
     "product_name": "dep_ls_geomad",
     "bands": bands_ls_geomad,
     "dynamic": False,
-    "resource_limits": reslim_continental,
+    "resource_limits": reslim_geomad,
     "time_resolution": "summary",
     "image_processing": {
         "extent_mask_func": "ows_config.common.ows_util_tools.mask_by_emad_nan",
