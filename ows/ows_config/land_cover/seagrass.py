@@ -243,9 +243,14 @@ seagrass_60 = {
 layer = {
     "title": "Seagrass detection",
     "name": "dep_s2_seagrass",
-    "abstract": """
-Todo...
-""",
+    "abstract": (
+        "Maps Pacific seagrass extent, occurrence probability, and surrounding "
+        "shallow coastal habitats at 10 m resolution, produced by Digital Earth "
+        "Pacific. Built from Sentinel-2 GeoMAD imagery and machine learning models "
+        "trained on MACBLUE field surveys across the region, this product supports "
+        "blue carbon accounting, marine protected area management, ocean accounts, "
+        "and coastal fisheries."
+    ),
     "product_name": "dep_s2_seagrass",
     "time_resolution": "summary",
     "bands": {"classification": [], "seagrass": [], "seagrass_probability": [], "seagrass_threshold_60": []},

@@ -117,9 +117,14 @@ style_mangroves_percent = {
 layer = {
     "title": "Mangroves",
     "name": "mangroves",
-    "abstract": """
-Todo...
-""",
+    "abstract": (
+        "Annual maps of Pacific mangrove extent and canopy density (open and closed "
+        "mangroves) at 10 m resolution, produced by Digital Earth Pacific from "
+        "Sentinel-2 imagery. Designed to help Pacific Island countries monitor these "
+        "vital coastal ecosystems over time, supporting shoreline protection, "
+        "biodiversity conservation, National Forest Inventories, and blue carbon "
+        "and REDD+ reporting."
+    ),
     "product_name": "dep_s2_mangroves",
     "time_resolution": "summary",
     "bands": {"mangroves": []},

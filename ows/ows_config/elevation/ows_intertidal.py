@@ -69,9 +69,14 @@ style_exposure = {
 layer = {
     "title": "Intertidal",
     "name": "dep_s2ls_intertidal",
-    "abstract": """
-Todo...
-""",
+    "abstract": (
+        "Maps the elevation (in metres) and tidal exposure (as a percentage of time) "
+        "of the Pacific's dynamic intertidal zone at 30 m resolution, produced by "
+        "Digital Earth Pacific. By combining Sentinel-2 and Landsat observations with "
+        "tidal modelling, this layer reveals the shifting boundary between land and "
+        "sea to support coastal erosion monitoring, sea-level rise planning, and "
+        "coastal habitat management."
+    ),
     "product_name": "dep_s2ls_intertidal",
     "time_resolution": "summary",
     "bands": {

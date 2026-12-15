@@ -16,7 +16,12 @@ def _landsat_sr_layer(number, bands, styles):
     return {
         "title": f"Landsat {number} C2L2",
         "name": product,
-        "abstract": "\nTODO",
+        "abstract": (
+            f"USGS Landsat {number} Collection 2 Level-2 surface reflectance imagery "
+            "at 30 m resolution across the Pacific. Atmospherically corrected and "
+            "analysis-ready, these scenes are part of the multi-decade Landsat archive "
+            "used to observe long-term changes across Pacific landscapes and coasts."
+        ),
         "product_name": product,
         "bands": bands,
         "dynamic": True,
@@ -39,7 +44,13 @@ def _landsat_sr_layer(number, bands, styles):
 dep_ls_geomad = {
     "title": "Annual GeoMAD (Landsat)",
     "name": "dep_ls_geomad",
-    "abstract": "\nTODO\n",
+    "abstract": (
+        "Annual cloud-free Landsat surface reflectance composites for the Pacific at "
+        "30 m resolution, produced by Digital Earth Pacific. By combining the "
+        "multi-spectral geometric median (GeoMedian) with Median Absolute Deviation "
+        "(MAD) measures of yearly variability, this product offers a clean, consistent "
+        "multi-decade baseline for tracking long-term land, forest, and coastal change."
+    ),
     "product_name": "dep_ls_geomad",
     "bands": bands_ls_geomad,
     "dynamic": False,

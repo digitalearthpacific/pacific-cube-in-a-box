@@ -37,9 +37,14 @@ style_blues_depth = {
 layer = {
     "title": "Satellite Derived Bathymetry",
     "name": "sdb",
-    "abstract": """
-Todo...
-""",
+    "abstract": (
+        "Annual estimates of shallow-water seabed depth across Pacific coasts and "
+        "lagoons at 10 m resolution, produced by Digital Earth Pacific. Derived from "
+        "Sentinel-2 optical imagery using machine learning trained on decades of SPC "
+        "multibeam sonar surveys, the model maps clear shallow waters down to around "
+        "30 m depth to support marine spatial planning, coastal hazard and sea-level "
+        "rise modelling, fisheries, and benthic habitat mapping."
+    ),
     "product_name": "dep_s2_sdb",
     "time_resolution": "summary",
     "bands": {"depth": []},
