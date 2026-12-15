@@ -1,0 +1,108 @@
+---
+name: dep_s2_geomad
+description: Sentinel-2 Annual Geometric Median and Median
+  Absolute Deviations
+metadata_type: eo3
+
+license: CC-BY-4.0
+
+metadata:
+  product:
+    name: dep_s2_geomad
+
+storage:
+  crs: EPSG:3832
+  resolution:
+    x: 10
+    y: -10
+
+measurements:
+  - name: "blue"
+    aliases: [band_02, B02]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "green"
+    aliases: [band_03, B03, green]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "red"
+    aliases: [band_04, B04, red]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "rededge1"
+    aliases: [band_05, B05, red_edge_1]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "rededge2"
+    aliases: [band_06, B06, red_edge_2]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "rededge3"
+    aliases: [band_07, B07, red_edge_3]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "nir"
+    aliases: [band_08, B08, nir, nir_1]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "nir08"
+    aliases: [band_8a, B8A, nir_narrow, nir_2]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "nir09"
+    aliases: [band_09, B09, water_vapour]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "swir16"
+    aliases: [band_11, B11, swir_1, swir_16]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "swir22"
+    aliases: [band_12, B12, swir_2, swir_22]
+    units: "1"
+    dtype: uint16
+    nodata: 0
+
+  - name: "smad"
+    aliases: [SMAD, sdev, SDEV]
+    units: "1"
+    dtype: float32
+    nodata: .nan
+
+  - name: "emad"
+    aliases: [EMAD, edev, EDEV]
+    units: "1"
+    dtype: float32
+    nodata: .nan
+
+  - name: "bcmad"
+    aliases: [BCMAD, bcdev, BCDEV]
+    units: "1"
+    dtype: float32
+    nodata: .nan
+
+  - name: "count"
+    aliases: [count]
+    units: "1"
+    dtype: uint16
+    nodata: 0
