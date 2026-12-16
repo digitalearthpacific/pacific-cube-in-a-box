@@ -1,5 +1,5 @@
-def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
-    """Build an OWS config dict parameterized by GeoMAD version and AGC visibility."""
+def _build_ows_cfg(s2_geomad_include: str) -> dict:
+    """Build an OWS config dict parameterized by Sentinel-2 GeoMAD version."""
     vegetation_layers = [
         {
             "title": "Mangroves",
@@ -41,44 +41,37 @@ def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
                 },
             ],
         },
+        {
+            "title": "Aboveground Carbon",
+            "abstract": """Aboveground carbon density""",
+            "layers": [
+                {
+                    "include": "ows_config.vegetation.agc.layer",
+                    "type": "python",
+                },
+            ],
+        },
+        {
+            "title": "Daily Fractional Cover",
+            "abstract": """Daily Fractional Cover""",
+            "layers": [
+                {
+                    "include": "ows_config.fractional_cover.ows_fc_ls_cfg.layer",
+                    "type": "python",
+                }
+            ],
+        },
+        {
+            "title": "Annual Fractional Cover",
+            "abstract": """Annual Fractional Cover""",
+            "layers": [
+                {
+                    "include": "ows_config.fractional_cover.ows_fc_ls_summary_annual_cfg.layer",
+                    "type": "python",
+                }
+            ],
+        },
     ]
-    if include_agc:
-        vegetation_layers.append(
-            {
-                "title": "Aboveground Carbon",
-                "abstract": """Aboveground carbon density""",
-                "layers": [
-                    {
-                        "include": "ows_config.vegetation.agc.layer",
-                        "type": "python",
-                    },
-                ],
-            }
-        )
-    vegetation_layers.extend(
-        [
-            {
-                "title": "Daily Fractional Cover",
-                "abstract": """Daily Fractional Cover""",
-                "layers": [
-                    {
-                        "include": "ows_config.fractional_cover.ows_fc_ls_cfg.layer",
-                        "type": "python",
-                    }
-                ],
-            },
-            {
-                "title": "Annual Fractional Cover",
-                "abstract": """Annual Fractional Cover""",
-                "layers": [
-                    {
-                        "include": "ows_config.fractional_cover.ows_fc_ls_summary_annual_cfg.layer",
-                        "type": "python",
-                    }
-                ],
-            },
-        ]
-    )
 
     return {
         "global": {
@@ -309,10 +302,8 @@ def _build_ows_cfg(s2_geomad_include: str, include_agc: bool) -> dict:
 
 ows_cfg = _build_ows_cfg(
     s2_geomad_include="ows_config.surface_reflectance.ows_s2_cfg.dep_s2_geomad",
-    include_agc=True,
 )
 
 ows_cfg_prod = _build_ows_cfg(
     s2_geomad_include="ows_config.surface_reflectance.ows_s2_cfg.dep_s2_geomad_v0",
-    include_agc=False,
 )
