@@ -16,3 +16,4 @@ dep_s2_sdb,https://raw.githubusercontent.com/digitalearthpacific/pacific-cube-in
 dep_s2_seagrass,https://raw.githubusercontent.com/digitalearthpacific/pacific-cube-in-a-box/main/products/dep_s2_seagrass.odc-product.yaml
 dep_s2_vegheight,https://raw.githubusercontent.com/digitalearthpacific/pacific-cube-in-a-box/main/products/dep_s2_vegheight.odc-product.yaml
 dep_s2ls_intertidal,https://raw.githubusercontent.com/digitalearthpacific/pacific-cube-in-a-box/main/products/dep_s2ls_intertidal.odc-product.yaml
+dep_s2_agc,https://raw.githubusercontent.com/digitalearthpacific/pacific-cube-in-a-box/main/products/dep_s2_agc.odc-product.yaml
